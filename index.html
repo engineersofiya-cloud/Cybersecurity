@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offence Lab: Cybersecurity on Offence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Offence Lab</h1>
+  <p class="lead">See how attackers think, then learn how to stop them. Every demo runs in your browser on fake data. Nothing here touches a real system.</p>
+  <nav aria-label="Modules">
+    <a href="#phishing">Phishing</a>
+    <a href="#sqli">SQL injection</a>
+    <a href="#password">Password cracking</a>
+    <a href="#defence">Defence sheet</a>
+  </nav>
+</header>
+
+<main>
+  <section id="phishing" class="attack">
+    <h2>Spot the phishing email</h2>
+    <p>This email has 5 red flags and 1 harmless line. Click any part you think is suspicious. You get feedback straight away.</p>
+    <article class="mail">
+      <p><b>From:</b> <button type="button" class="flag" data-real="true" data-why="Look-alike domain: paypa1 uses the number 1 instead of the letter l.">support@paypa1-secure.com</button></p>
+      <p><b>Subject:</b> <button type="button" class="flag" data-real="true" data-why="Urgency and a threat push you to act before you think.">Urgent: your account will be closed in 24 hours</button></p>
+      <hr>
+      <p><button type="button" class="flag" data-real="true" data-why="Generic greeting. Real services use your name.">Dear customer,</button></p>
+      <p>We noticed unusual activity on your account. Please confirm your identity:</p>
+      <p><button type="button" class="flag" data-real="true" data-why="The link points to a fake domain, not the official site.">http://paypal.account-verify.co/login</button></p>
+      <p><b>Attachment:</b> <button type="button" class="flag" data-real="true" data-why="A double extension (.pdf.exe) hides an executable file.">invoice_2026.pdf.exe</button></p>
+      <p><button type="button" class="flag" data-real="false" data-why="An automated do-not-reply footer is normal on its own.">Sent from Mail. Please do not reply to this message.</button></p>
+    </article>
+    <div class="row">
+      <button type="button" id="showMissed" class="primary">Show what I missed</button>
+      <button type="button" id="resetPhish" class="ghost">Start again</button>
+    </div>
+    <p id="phishResult" aria-live="polite">Found 0 of 5 red flags.</p>
+  </section>
+
+  <section id="sqli" class="attack">
+    <h2>SQL injection simulator</h2>
+    <p>A fake login page builds its database query by joining your text into a string. Try a normal login, then try the hints.</p>
+    <p class="muted">Valid user: <code>priya</code> / <code>tamil123</code></p>
+    <div class="row">
+      <label>Username <input id="sqlUser" autocomplete="off" value="priya"></label>
+      <label>Password <input id="sqlPass" autocomplete="off" value="tamil123"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="secureMode"> Defender mode: use a parameterised query</label>
+    <div class="row">
+      <button type="button" id="runLogin" class="primary">Log in</button>
+      <button type="button" id="resetSql" class="ghost">Reset</button>
+      <button type="button" class="hint" data-u="admin'--" data-p="x">Hint 1: comment out the password check</button>
+      <button type="button" class="hint" data-u="x" data-p="' OR '1'='1">Hint 2: always-true condition</button>
+    </div>
+    <pre id="sqlQuery" aria-label="Query sent to the database"></pre>
+    <p id="sqlResult" aria-live="polite"></p>
+  </section>
+
+  <section id="password" class="attack">
+    <h2>How long to crack a password?</h2>
+    <p>Estimate for an offline attack on a fast hash, assuming 10 billion guesses per second. Nothing you type leaves this page, but use a made-up password anyway.</p>
+    <label>Test password <input id="pw" type="text" autocomplete="off" placeholder="Type a sample password"></label>
+    <dl id="pwOut">
+      <dt>Character pool</dt><dd id="pwPool">-</dd>
+      <dt>Entropy</dt><dd id="pwBits">-</dd>
+      <dt>Time to crack</dt><dd id="pwTime">-</dd>
+    </dl>
+    <p id="pwTip" aria-live="polite"></p>
+  </section>
+
+  <section id="defence" class="defence">
+    <h2>Attack and defence sheet</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Attack</th><th>Core idea</th><th>Defence</th></tr></thead>
+      <tbody>
+        <tr><td>Phishing</td><td>A fake message tricks a person into giving credentials or opening a file.</td><td>Check sender and links, enable MFA, filter email, train users.</td></tr>
+        <tr><td>SQL injection</td><td>Input is mixed into a database query and changes its meaning.</td><td>Parameterised queries, input validation, least-privilege database accounts.</td></tr>
+        <tr><td>Cross-site scripting (XSS)</td><td>Untrusted input shown on a page runs as script in the visitor's browser.</td><td>Output encoding, Content Security Policy, sanitise HTML.</td></tr>
+        <tr><td>Brute force and credential stuffing</td><td>An attacker tries many or leaked passwords against accounts.</td><td>Long unique passwords, rate limiting, MFA, a password manager.</td></tr>
+        <tr><td>Man-in-the-middle</td><td>An attacker sits between a user and a server on an untrusted network.</td><td>HTTPS everywhere, HSTS, avoid public Wi-Fi or use a VPN.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Only test systems you own or have written permission to test. Offence Lab is an educational project built for the IBM SkillsBuild ICT Academy course on cybersecurity.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
